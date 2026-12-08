@@ -23,6 +23,20 @@ static void reply(int fd, const char *status, const char *type, const char *body
 static void json(int fd, const char *status, const char *s) {
     reply(fd, status, "application/json", s, strlen(s));
 }
+
+static int host_ok(const char *req) {
+    const char *render_host = getenv("RENDER_EXTERNAL_HOSTNAME");
+    char expected[512];
+
+    if (render_host && *render_host) {
+        snprintf(expected, sizeof expected, "Host: %s\r\n", render_host);
+        if (strstr(req, expected)) return 1;
+    }
+
+    return strstr(req, "Host: 127.0.0.1:8080\r\n") ||
+           strstr(req, "Host: localhost:8080\r\n");
+}
+
 static void file(int fd, const char *path, const char *type) {
     static char b[1 << 21];
     FILE *f = fopen(path, "rb");
@@ -103,46 +117,114 @@ static void run(int fd, const char *q) {
 }
 int main(void) {
     signal(SIGPIPE, SIG_IGN);
-    int s = socket(AF_INET, SOCK_STREAM, 0), on = 1;
-    struct sockaddr_in a = { .sin_family = AF_INET, .sin_port = htons(8080) };
-    a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+
+    const char *port_env = getenv("PORT");
+    char *end = NULL;
+    long port = 8080;
+
+    if (port_env && *port_env) {
+        port = strtol(port_env, &end, 10);
+
+        if (!end || *end || port < 1 || port > 65535) {
+            fprintf(stderr, "Invalid PORT value\n");
+            return 1;
+        }
+    }
+
+    int s = socket(AF_INET, SOCK_STREAM, 0);
+    if (s < 0) {
+        perror("socket");
+        return 1;
+    }
+
+    int on = 1;
+    struct sockaddr_in a = {
+        .sin_family = AF_INET,
+        .sin_port = htons((unsigned short)port),
+        .sin_addr.s_addr = htonl(INADDR_ANY)
+    };
+
     setsockopt(s, SOL_SOCKET, SO_REUSEADDR, &on, sizeof on);
-    if (s < 0 || bind(s, (struct sockaddr *)&a, sizeof a) || listen(s, 8)) { perror("bridge"); return 1; }
-    puts("Race2Fix bridge: http://127.0.0.1:8080");
+
+    if (bind(s, (struct sockaddr *)&a, sizeof a) || listen(s, 8)) {
+        perror("bridge");
+        close(s);
+        return 1;
+    }
+
+    printf("Race2Fix bridge listening on port %ld\n", port);
     fflush(stdout);
+
     for (;;) {
         int fd = accept(s, NULL, NULL);
         if (fd < 0) continue;
+
         struct timeval tv = { .tv_sec = 2 };
         setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
+
         char req[4096], method[8], url[512];
         size_t n = 0;
         ssize_t r;
+
         req[0] = 0;
-        while (n < sizeof req - 1 && !strstr(req, "\r\n\r\n") && (r = read(fd, req + n, sizeof req - 1 - n)) > 0)
-            req[n += r] = 0;
-        if (sscanf(req, "%7s %511s", method, url) != 2) { close(fd); continue; }
-        /* Host check stops DNS rebinding; custom header stops cross-site POSTs */
-        if (!strstr(req, "Host: 127.0.0.1:8080") && !strstr(req, "Host: localhost:8080"))
+
+        while (n < sizeof req - 1 &&
+               !strstr(req, "\r\n\r\n") &&
+               (r = read(fd, req + n, sizeof req - 1 - n)) > 0) {
+            n += r;
+            req[n] = 0;
+        }
+
+        if (sscanf(req, "%7s %511s", method, url) != 2) {
+            close(fd);
+            continue;
+        }
+
+        if (!host_ok(req))
             json(fd, "403 Forbidden", "{\"error\":\"bad host\"}");
-        else if (!strcmp(url, "/api/health")) json(fd, "200 OK", "{\"ok\":true}");
+
+        else if (!strcmp(url, "/api/health"))
+            json(fd, "200 OK", "{\"ok\":true}");
+
         else if (!strcmp(method, "POST") && !strncmp(url, "/api/run?", 9)) {
-            if (strstr(req, "X-Race2Fix: 1")) run(fd, url + 9);
-            else json(fd, "403 Forbidden", "{\"error\":\"missing header\"}");
-        } else if (!strncmp(url, "/csv?name=", 10) || !strncmp(url, "/doc?name=", 10)) {
+            if (strstr(req, "X-Race2Fix: 1"))
+                run(fd, url + 9);
+            else
+                json(fd, "403 Forbidden", "{\"error\":\"missing header\"}");
+        }
+
+        else if (!strncmp(url, "/csv?name=", 10) ||
+                 !strncmp(url, "/doc?name=", 10)) {
             const char *nm = url + 10;
-            size_t len = strspn(nm, "abcdefghijklmnopqrstuvwxyz0123456789_-.");
+            size_t len = strspn(nm,
+                "abcdefghijklmnopqrstuvwxyz0123456789_-.");
+
             int csv = url[1] == 'c';
-            if (!len || len > 80 || nm[len] || nm[0] == '.' || strstr(nm, "..") || !strstr(nm, csv ? ".csv" : "."))
+
+            if (!len || len > 80 || nm[len] || nm[0] == '.' ||
+                strstr(nm, "..") ||
+                !strstr(nm, csv ? ".csv" : ".")) {
                 json(fd, "400 Bad Request", "{\"error\":\"bad name\"}");
-            else {
+            } else {
                 char path[128];
-                snprintf(path, sizeof path, "%s/%.80s", csv ? "results/benchmarks" : "docs", nm);
-                file(fd, path, csv ? "text/csv" : "text/plain; charset=utf-8");
+                snprintf(path, sizeof path, "%s/%.80s",
+                         csv ? "results/benchmarks" : "docs", nm);
+
+                file(fd, path,
+                     csv ? "text/csv" : "text/plain; charset=utf-8");
             }
-        } else if (!strcmp(url, "/")) file(fd, "frontend/dist/index.html", "text/html; charset=utf-8");
-        else if (!strcmp(url, "/app.js")) file(fd, "frontend/dist/app.js", "text/javascript");
-        else json(fd, "404 Not Found", "{\"error\":\"not found\"}");
+        }
+
+        else if (!strcmp(url, "/"))
+            file(fd, "frontend/dist/index.html",
+                 "text/html; charset=utf-8");
+
+        else if (!strcmp(url, "/app.js"))
+            file(fd, "frontend/dist/app.js", "text/javascript");
+
+        else
+            json(fd, "404 Not Found", "{\"error\":\"not found\"}");
+
         close(fd);
     }
 }
