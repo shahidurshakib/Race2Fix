@@ -1,0 +1,11 @@
+==1107== Helgrind, a thread error detector
+==1107== Copyright (C) 2007-2024, and GNU GPL'd, by OpenWorks LLP et al.
+==1107== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==1107== Command: ./race2fix rw unsafe 2
+==1107== Parent PID: 1106
+==1107== 
+==1107== 
+==1107== Use --history-level=approx or =none to gain increased speed, at
+==1107== the cost of reduced accuracy of conflicting-access information
+==1107== For lists of detected and suppressed errors, rerun with: -s
+==1107== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 773 from 40)

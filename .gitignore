@@ -1,0 +1,13 @@
+node_modules/
+frontend/node_modules/
+*.o
+*.out
+race2fix
+race2fix_tsan
+race2fix_bridge
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+*.swp

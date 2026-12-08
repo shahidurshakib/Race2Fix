@@ -1,0 +1,47 @@
+==================
+WARNING: ThreadSanitizer: data race (pid=17894)
+  Read of size 8 at 0x5610c2adb448 by thread T3:
+    #0 worker backend/src/race_condition.c:22 (race2fix_tsan+0x62af) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+  Previous write of size 8 at 0x5610c2adb448 by thread T1:
+    #0 worker backend/src/race_condition.c:22 (race2fix_tsan+0x62c2) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+  Location is global 'counter' of size 8 at 0x5610c2adb448 (race2fix_tsan+0xb448)
+
+  Thread T3 (tid=17898, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_race backend/src/race_condition.c:37 (race2fix_tsan+0x6468) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b9b) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+  Thread T1 (tid=17896, finished) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_race backend/src/race_condition.c:37 (race2fix_tsan+0x6468) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b9b) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+SUMMARY: ThreadSanitizer: data race backend/src/race_condition.c:22 in worker
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=17894)
+  Write of size 8 at 0x5610c2adb448 by thread T2:
+    #0 worker backend/src/race_condition.c:22 (race2fix_tsan+0x62c2) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+  Previous write of size 8 at 0x5610c2adb448 by thread T4:
+    #0 worker backend/src/race_condition.c:22 (race2fix_tsan+0x62c2) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+  Location is global 'counter' of size 8 at 0x5610c2adb448 (race2fix_tsan+0xb448)
+
+  Thread T2 (tid=17897, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_race backend/src/race_condition.c:37 (race2fix_tsan+0x6468) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b9b) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+  Thread T4 (tid=17899, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_race backend/src/race_condition.c:37 (race2fix_tsan+0x6468) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b9b) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+SUMMARY: ThreadSanitizer: data race backend/src/race_condition.c:22 in worker
+==================
+[645741.042] RESULT scenario=race mode=unsafe expected=4000 actual=4000 lost=0 time_ms=17.200 acquisitions=0 blocked=0 total_wait_ms=0.000 avg_wait_ms=0.000000 max_wait_ms=0.000 ops_per_s=232556
+[645741.094] NOTE no lost update this run; the code is still racy. Run again with more work.
+ThreadSanitizer: reported 2 warnings

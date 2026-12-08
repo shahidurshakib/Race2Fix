@@ -1,0 +1,6 @@
+[646817.316] P3 HUNGRY: holds fork 3, cannot get fork 4
+[646817.490] P2 HUNGRY: holds fork 2, cannot get fork 3
+[646817.500] P1 HUNGRY: holds fork 1, cannot get fork 2
+[646817.508] P4 HUNGRY: holds fork 4, cannot get fork 0
+[646817.515] P0 HUNGRY: holds fork 0, cannot get fork 1
+[646817.785] RESULT scenario=dining mode=unsafe deadlock=yes meals=0 blocked=5 avg_wait_ms=0.024 max_wait_ms=0.118 meals_per_s=0 time_ms=1001.510

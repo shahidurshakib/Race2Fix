@@ -1,0 +1,1 @@
+[645754.442] RESULT scenario=race mode=safe expected=4000 actual=4000 lost=0 time_ms=1.923 acquisitions=4000 blocked=0 total_wait_ms=0.000 avg_wait_ms=0.000000 max_wait_ms=0.000 ops_per_s=2079789

@@ -1,0 +1,22 @@
+// [title, definition, example, common mistake, where to see it]
+export const topics: string[][] = [
+  ["Process synchronization", "Rules that order access to shared resources.", "Two threads updating one balance take the same lock.", "Locking writes but not the matching reads.", "All labs"],
+  ["Concurrency", "Tasks make progress during overlapping periods, even on one CPU.", "pthread_create(&t, NULL, worker, &arg);", "Passing the address of a changing loop variable.", "All labs"],
+  ["Race condition", "A result that depends on timing.", "Two threads run counter++.", "Believing one correct run proves safety.", "Demo: Race condition"],
+  ["Atomicity", "A step that others cannot see half done.", "A mutex makes a group of steps behave as one to other lock users.", "Assuming one line of C is one atomic step.", "Race lab"],
+  ["Load, add, store", "The three parts of counter++.", "A loads 5, B loads 5, A stores 6, B stores 6. One update is lost.", "Thinking volatile fixes this. It does not.", "Demo: Race condition"],
+  ["Mutex", "A lock that only its owner releases.", "pthread_mutex_lock(&m); counter++; pthread_mutex_unlock(&m);", "Returning early without unlocking.", "Demo: Race fixed"],
+  ["Binary semaphore", "A semaphore used with values 0 and 1.", "sem_init(&s, 0, 1); sem_wait(&s); sem_post(&s);", "Treating it as a mutex: it has no owner.", "Benchmark"],
+  ["Counting semaphore", "A count of available permits.", "empty starts at BUFFER (free slots), full at 0 (no items).", "Wrong initial value, which blocks everyone or allows overflow.", "Producer-Consumer lab"],
+  ["Producer-Consumer", "Producers add to and consumers remove from a bounded buffer.", "sem_wait(&empty); lock; put; unlock; sem_post(&full);", "Taking the mutex before sem_wait: the sleeper holds the lock others need.", "Demo: Producer-Consumer"],
+  ["Deadlock", "Threads wait on each other and none can proceed.", "A holds X and wants Y; B holds Y and wants X.", "Taking locks in different orders.", "Demo: Deadlock"],
+  ["Four deadlock conditions", "Mutual exclusion, hold and wait, no preemption, circular wait. All must hold.", "Removing any one prevents deadlock.", "Thinking one condition alone causes it.", "Dining lab"],
+  ["Dining Philosophers", "Five threads each need two neighbouring forks.", "Lock the lower-numbered fork first: no circular wait.", "Everyone taking the left fork first.", "Demo: Deadlock prevented"],
+  ["Readers-Writers", "Readers may share; a writer needs exclusive access.", "Several reads overlap, then one write runs alone.", "Letting new readers pass a waiting writer forever.", "Readers-Writers lab"],
+  ["Starvation", "A thread waits while others keep progressing.", "A writer behind a stream of readers.", "Calling it deadlock: here others still progress.", "Demo: Starvation"],
+  ["Fairness", "A policy that gives waiters a turn.", "Tickets served in arrival (FIFO) order.", "Assuming a plain mutex is FIFO.", "Demo: Fair access"],
+  ["Spinlock", "A lock that loops until it is free.", "pthread_spin_lock(&s); total++; pthread_spin_unlock(&s);", "Sleeping or doing long work while holding it.", "Benchmark"],
+  ["Mutex vs semaphore vs spinlock", "Owned lock; permit counter; busy-waiting lock.", "Choose by purpose and wait length, then measure.", "Claiming one is always fastest.", "Benchmark"],
+  ["ThreadSanitizer", "A compiler tool that tracks the order of memory accesses.", "gcc -fsanitize=thread. It reports unordered accesses where one is a write.", "Treating a clean run as proof, or expecting it to find starvation.", "Race lab button"],
+  ["Helgrind", "A Valgrind tool for races and lock-order problems.", "valgrind --tool=helgrind ./race2fix race unsafe 2 100", "Running it on a ThreadSanitizer build.", "make helgrind (command line)"],
+];

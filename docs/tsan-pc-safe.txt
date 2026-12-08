@@ -1,0 +1,1 @@
+[645800.266] RESULT scenario=pc mode=safe items=200 overflow=0 underflow=0 checksum=ok blocked=109 time_ms=1.370 mutex_blocked=0 acquisitions=800 total_wait_ms=2.472 avg_wait_ms=0.003091 max_wait_ms=0.277 items_per_s=145995

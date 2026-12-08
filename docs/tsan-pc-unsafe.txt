@@ -1,0 +1,173 @@
+==================
+WARNING: ThreadSanitizer: data race (pid=17912)
+  Write of size 4 at 0x55fda527a3e8 by thread T1:
+    #0 transfer backend/src/producer_consumer.c:43 (race2fix_tsan+0x5313) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #1 worker backend/src/producer_consumer.c:75 (race2fix_tsan+0x5313)
+
+  Previous read of size 4 at 0x55fda527a3e8 by thread T2:
+    #0 transfer backend/src/producer_consumer.c:40 (race2fix_tsan+0x5289) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #1 worker backend/src/producer_consumer.c:75 (race2fix_tsan+0x5289)
+
+  Location is global 'in' of size 4 at 0x55fda527a3e8 (race2fix_tsan+0xb3e8)
+
+  Thread T1 (tid=17914, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:100 (race2fix_tsan+0x5b06) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+  Thread T2 (tid=17915, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:100 (race2fix_tsan+0x5b06) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+SUMMARY: ThreadSanitizer: data race backend/src/producer_consumer.c:43 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=17912)
+  Read of size 4 at 0x720400000000 by thread T3:
+    #0 transfer backend/src/producer_consumer.c:50 (race2fix_tsan+0x570e) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #1 worker backend/src/producer_consumer.c:75 (race2fix_tsan+0x570e)
+
+  Previous write of size 4 at 0x720400000000 by thread T1:
+    #0 transfer backend/src/producer_consumer.c:42 (race2fix_tsan+0x52e7) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #1 worker backend/src/producer_consumer.c:75 (race2fix_tsan+0x52e7)
+
+  Location is heap block of size 16 at 0x720400000000 allocated by main thread:
+    #0 calloc ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:685 (libtsan.so.2+0x54d0d) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:92 (race2fix_tsan+0x59ed) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+  Thread T3 (tid=17916, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:100 (race2fix_tsan+0x5b06) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+  Thread T1 (tid=17914, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:100 (race2fix_tsan+0x5b06) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+SUMMARY: ThreadSanitizer: data race backend/src/producer_consumer.c:50 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=17912)
+  Write of size 4 at 0x55fda527a3e0 by thread T2:
+    #0 transfer backend/src/producer_consumer.c:44 (race2fix_tsan+0x532a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #1 worker backend/src/producer_consumer.c:75 (race2fix_tsan+0x532a)
+
+  Previous read of size 4 at 0x55fda527a3e0 by thread T3:
+    #0 transfer backend/src/producer_consumer.c:37 (race2fix_tsan+0x5242) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #1 worker backend/src/producer_consumer.c:75 (race2fix_tsan+0x5242)
+
+  Location is global 'count' of size 4 at 0x55fda527a3e0 (race2fix_tsan+0xb3e0)
+
+  Thread T2 (tid=17915, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:100 (race2fix_tsan+0x5b06) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+  Thread T3 (tid=17916, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:100 (race2fix_tsan+0x5b06) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+SUMMARY: ThreadSanitizer: data race backend/src/producer_consumer.c:44 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=17912)
+  Write of size 4 at 0x55fda527a3e4 by thread T3:
+    #0 transfer backend/src/producer_consumer.c:51 (race2fix_tsan+0x5737) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #1 worker backend/src/producer_consumer.c:75 (race2fix_tsan+0x5737)
+
+  Previous write of size 4 at 0x55fda527a3e4 by thread T4:
+    #0 transfer backend/src/producer_consumer.c:51 (race2fix_tsan+0x5737) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #1 worker backend/src/producer_consumer.c:75 (race2fix_tsan+0x5737)
+
+  Location is global 'out' of size 4 at 0x55fda527a3e4 (race2fix_tsan+0xb3e4)
+
+  Thread T3 (tid=17916, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:100 (race2fix_tsan+0x5b06) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+  Thread T4 (tid=17917, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:100 (race2fix_tsan+0x5b06) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+SUMMARY: ThreadSanitizer: data race backend/src/producer_consumer.c:51 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=17912)
+  Write of size 4 at 0x55fda527a3e0 by thread T4:
+    #0 transfer backend/src/producer_consumer.c:52 (race2fix_tsan+0x574e) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #1 worker backend/src/producer_consumer.c:75 (race2fix_tsan+0x574e)
+
+  Previous write of size 4 at 0x55fda527a3e0 by thread T3:
+    #0 transfer backend/src/producer_consumer.c:52 (race2fix_tsan+0x574e) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #1 worker backend/src/producer_consumer.c:75 (race2fix_tsan+0x574e)
+
+  Location is global 'count' of size 4 at 0x55fda527a3e0 (race2fix_tsan+0xb3e0)
+
+  Thread T4 (tid=17917, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:100 (race2fix_tsan+0x5b06) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+  Thread T3 (tid=17916, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:100 (race2fix_tsan+0x5b06) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+SUMMARY: ThreadSanitizer: data race backend/src/producer_consumer.c:52 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=17912)
+  Write of size 4 at 0x55fda527a3e0 by thread T1:
+    #0 transfer backend/src/producer_consumer.c:44 (race2fix_tsan+0x532a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #1 worker backend/src/producer_consumer.c:75 (race2fix_tsan+0x532a)
+
+  Previous write of size 4 at 0x55fda527a3e0 by thread T3:
+    #0 transfer backend/src/producer_consumer.c:52 (race2fix_tsan+0x574e) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #1 worker backend/src/producer_consumer.c:75 (race2fix_tsan+0x574e)
+
+  Location is global 'count' of size 4 at 0x55fda527a3e0 (race2fix_tsan+0xb3e0)
+
+  Thread T1 (tid=17914, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:100 (race2fix_tsan+0x5b06) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+  Thread T3 (tid=17916, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:100 (race2fix_tsan+0x5b06) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+SUMMARY: ThreadSanitizer: data race backend/src/producer_consumer.c:44 in transfer
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=17912)
+  Write of size 4 at 0x55fda527a3e8 by thread T1:
+    #0 transfer backend/src/producer_consumer.c:43 (race2fix_tsan+0x5313) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #1 worker backend/src/producer_consumer.c:75 (race2fix_tsan+0x5313)
+
+  Previous write of size 4 at 0x55fda527a3e8 by thread T2:
+    #0 transfer backend/src/producer_consumer.c:43 (race2fix_tsan+0x5313) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #1 worker backend/src/producer_consumer.c:75 (race2fix_tsan+0x5313)
+
+  Location is global 'in' of size 4 at 0x55fda527a3e8 (race2fix_tsan+0xb3e8)
+
+  Thread T1 (tid=17914, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:100 (race2fix_tsan+0x5b06) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+  Thread T2 (tid=17915, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 run_pc backend/src/producer_consumer.c:100 (race2fix_tsan+0x5b06) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+    #2 main backend/src/main.c:61 (race2fix_tsan+0x4b8a) (BuildId: d5ac470af27fb847473c0f53023bd2a23de80aea)
+
+SUMMARY: ThreadSanitizer: data race backend/src/producer_consumer.c:43 in transfer
+==================
+[645787.883] RESULT scenario=pc mode=unsafe items=200 overflow=189 underflow=200 checksum=MISMATCH blocked=0 time_ms=22.713 mutex_blocked=0 acquisitions=0 total_wait_ms=0.000 avg_wait_ms=0.000000 max_wait_ms=0.000 items_per_s=8806
+ThreadSanitizer: reported 7 warnings
