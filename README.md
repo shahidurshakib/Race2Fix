@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Race2Fix: Process Synchronization Lab (SyncLab)
 A C/POSIX lab showing synchronization bugs and their fixes.
 
@@ -42,3 +43,7 @@ not been type-checked.
 API: `GET /api/health`; `POST /api/run?scenario=...` with header `X-Race2Fix: 1`. Parameters go in
 the query string; the reply is JSON `{"exit":n,"log":"..."}` and the page parses the RESULT lines.
 The bridge listens on localhost only, runs one experiment at a time and stops a run after 30 s.
+=======
+# Race2Fix
+Interactive Process Synchronization Lab using C, POSIX Threads and React.
+>>>>>>> 3941b3b23861102b89bb0478dff6477e0f2340f5
