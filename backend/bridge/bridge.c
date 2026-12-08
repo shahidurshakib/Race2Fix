@@ -187,10 +187,10 @@ int main(void) {
             json(fd, "200 OK", "{\"ok\":true}");
 
         else if (!strcmp(method, "POST") && !strncmp(url, "/api/run?", 9)) {
-            if (strstr(req, "X-Race2Fix: 1"))
+            if (strcasestr(req, "X-Race2Fix: 1"))
                 run(fd, url + 9);
-            else
-                json(fd, "403 Forbidden", "{\"error\":\"missing header\"}");
+        else
+            json(fd, "403 Forbidden", "{\"error\":\"missing header\"}");
         }
 
         else if (!strncmp(url, "/csv?name=", 10) ||
