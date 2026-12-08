@@ -11,3 +11,4 @@ race2fix_bridge
 !.env.example
 .DS_Store
 *.swp
+*.swp
